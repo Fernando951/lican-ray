@@ -2,5 +2,17 @@
   "generated_at": "2026-12-26",
   "dashboard": "https://fernando951.github.io/lican-ray/",
   "name": "Huerto Lican Ray",
-  "items": []
+  "items": [
+    {
+      "task": "peral-revisar-hojas-dic",
+      "crop": "peral",
+      "name": "Revisar larvas en hojas de perales asiáticos (diciembre)",
+      "status": "soon",
+      "due": "2026-12-10",
+      "due_end": "2026-12-31",
+      "when": "tocaba el 10 dic 2026",
+      "dose": null,
+      "trigger": "Una vez por semana"
+    }
+  ]
 }
