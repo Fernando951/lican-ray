@@ -38,6 +38,19 @@
         "Marcar con una cinta, en diciembre y enero, las cañas que tienen fruta: son las que se cortan en marzo.",
         "Dan fruta dos veces: en verano en las cañas del año anterior y en otoño en la punta de las cañas del año."
       ]
+    },
+    "manzano": {
+      "label": "Manzanos",
+      "notes": [
+        "Árboles de unos 5 años (2026), de varias variedades, que aún no entran en producción: podar poco y no despuntar, para no atrasar la fruta."
+      ]
+    },
+    "peral": {
+      "label": "Perales asiáticos",
+      "notes": [
+        "Árboles de unos 5 años (2026), de varias variedades, que aún no entran en producción: podar poco y no despuntar, para no atrasar la fruta.",
+        "Se recuperan de una plaga que daña las hojas en diciembre y febrero."
+      ]
     }
   },
   "tasks": [
@@ -550,6 +563,165 @@
       "dose": "15 g de urea por metro de hilera",
       "trigger": "Solo si las cañas nuevas están cortas y pálidas; si no, no aplicar",
       "notes": "Esparcir a lo largo de la hilera, sin amontonar junto a las cañas, y regar después. Evitar días con lluvia fuerte pronosticada. Última dosis de la temporada: no aplicar nitrógeno desde febrero, para evitar brotes débiles antes del invierno."
+    },
+    {
+      "id": "manzano-inclinar-ramas",
+      "crop": "manzano",
+      "name": "Inclinar ramas verticales en manzanos",
+      "category": "prune",
+      "tracking_start": "2027-01-01",
+      "schedule": {
+        "type": "window",
+        "start": {
+          "month": 1,
+          "day": 2
+        },
+        "end": {
+          "month": 1,
+          "day": 31
+        }
+      },
+      "trigger": "Ramas todavía flexibles",
+      "notes": "Amarrar las ramas muy verticales a 45 a 60° de la vertical, con cinta ancha o cordel suelto que no estrangule la rama. No inclinar la guía central. Revisar las amarras cada cierto tiempo."
+    },
+    {
+      "id": "manzano-medir-brotes",
+      "crop": "manzano",
+      "name": "Medir los brotes del año en manzanos",
+      "category": "check",
+      "tracking_start": "2027-01-01",
+      "schedule": {
+        "type": "window",
+        "start": {
+          "month": 3,
+          "day": 1
+        },
+        "end": {
+          "month": 3,
+          "day": 15
+        }
+      },
+      "trigger": "Cuando los brotes ya dejaron de crecer",
+      "notes": "Medir 5 o 6 brotes de este año por árbol, desde donde empezó a crecer la temporada hasta la punta, y anotar el promedio. Ese largo define la urea de la primavera siguiente."
+    },
+    {
+      "id": "manzano-poda-invernal",
+      "crop": "manzano",
+      "name": "Poda invernal liviana de manzanos",
+      "category": "prune",
+      "tracking_start": "2027-01-01",
+      "schedule": {
+        "type": "window",
+        "start": {
+          "month": 8,
+          "day": 15
+        },
+        "end": {
+          "month": 8,
+          "day": 31
+        }
+      },
+      "trigger": "Antes de que broten; elegir un día seco",
+      "notes": "Sacar enteras, desde la base, solo las ramas secas, enfermas, cruzadas o que compitan con la guía central. No despuntar las demás."
+    },
+    {
+      "id": "peral-inclinar-ramas",
+      "crop": "peral",
+      "name": "Inclinar ramas verticales en perales asiáticos",
+      "category": "prune",
+      "tracking_start": "2027-01-01",
+      "schedule": {
+        "type": "window",
+        "start": {
+          "month": 1,
+          "day": 2
+        },
+        "end": {
+          "month": 1,
+          "day": 31
+        }
+      },
+      "trigger": "Ramas todavía flexibles",
+      "notes": "Amarrar las ramas muy verticales a 45 a 60° de la vertical, con cinta ancha o cordel suelto que no estrangule la rama. No inclinar la guía central. Revisar las amarras cada cierto tiempo."
+    },
+    {
+      "id": "peral-medir-brotes",
+      "crop": "peral",
+      "name": "Medir los brotes del año en perales asiáticos",
+      "category": "check",
+      "tracking_start": "2027-01-01",
+      "schedule": {
+        "type": "window",
+        "start": {
+          "month": 3,
+          "day": 1
+        },
+        "end": {
+          "month": 3,
+          "day": 15
+        }
+      },
+      "trigger": "Cuando los brotes ya dejaron de crecer",
+      "notes": "Medir 5 o 6 brotes de este año por árbol, desde donde empezó a crecer la temporada hasta la punta, y anotar el promedio. Ese largo define la urea de la primavera siguiente."
+    },
+    {
+      "id": "peral-poda-invernal",
+      "crop": "peral",
+      "name": "Poda invernal liviana de perales asiáticos",
+      "category": "prune",
+      "tracking_start": "2027-01-01",
+      "schedule": {
+        "type": "window",
+        "start": {
+          "month": 8,
+          "day": 1
+        },
+        "end": {
+          "month": 8,
+          "day": 15
+        }
+      },
+      "trigger": "Antes de que abran los botones; elegir un día seco",
+      "notes": "Sacar enteras, desde la base, solo las ramas secas, enfermas, cruzadas o que compitan con la guía central. No despuntar las demás."
+    },
+    {
+      "id": "peral-revisar-hojas-dic",
+      "crop": "peral",
+      "name": "Revisar larvas en hojas de perales asiáticos (diciembre)",
+      "category": "check",
+      "schedule": {
+        "type": "window",
+        "start": {
+          "month": 12,
+          "day": 10
+        },
+        "end": {
+          "month": 12,
+          "day": 31
+        }
+      },
+      "trigger": "Una vez por semana",
+      "notes": "Mirar ambas caras de las hojas una vez por semana durante todo el período. Buscar larvas parecidas a babosas, oscuras y brillantes, de hasta 1 cm, y hojas comidas donde quedan solo las nervaduras. Si hay pocas, sacarlas a mano o botarlas con un chorro fuerte de agua. Marcar como hecha al terminar el período."
+    },
+    {
+      "id": "peral-revisar-hojas-feb",
+      "crop": "peral",
+      "name": "Revisar larvas en hojas de perales asiáticos (febrero)",
+      "category": "check",
+      "tracking_start": "2027-01-01",
+      "schedule": {
+        "type": "window",
+        "start": {
+          "month": 2,
+          "day": 1
+        },
+        "end": {
+          "month": 2,
+          "day": 28
+        }
+      },
+      "trigger": "Una vez por semana",
+      "notes": "Mirar ambas caras de las hojas una vez por semana durante todo el período. Buscar larvas parecidas a babosas, oscuras y brillantes, de hasta 1 cm, y hojas comidas donde quedan solo las nervaduras. Si hay pocas, sacarlas a mano o botarlas con un chorro fuerte de agua. Marcar como hecha al terminar el período."
     }
   ],
   "retired_tasks": [
@@ -653,6 +825,18 @@
       "end": {
         "month": 11,
         "day": 22
+      }
+    },
+    {
+      "crop": "manzano",
+      "name": "Plena floración manzanos",
+      "start": {
+        "month": 10,
+        "day": 5
+      },
+      "end": {
+        "month": 10,
+        "day": 10
       }
     }
   ],
