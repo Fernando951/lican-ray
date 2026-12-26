@@ -74,6 +74,9 @@ h2{font-size:var(--fs-small);font-weight:700;color:var(--ink-2);margin:26px 0 10
 .logrow .mono{font-family:var(--font-mono);font-size:15px;color:var(--ink-2)}
 .logrow .t{font-weight:600;margin-top:2px}
 .empty{background:var(--surface);border:1.5px dashed var(--line);border-radius:12px;padding:18px;color:var(--ink-2)}
+.full{display:block;margin:28px 0 8px;padding:15px 16px;border:1.5px solid var(--plum);border-radius:12px;text-align:center;
+  color:var(--plum);font-weight:700;text-decoration:none}
+.full:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
 .msg{margin:40px 0;font-size:var(--fs-body)}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1.5px solid var(--line);
   padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
@@ -233,6 +236,8 @@ function periodsFor(s,e){
 
 /* ===== Render ===== */
 let STATE=null, TODAY=null, CARDS=[], TAB="now";
+/* ?vista=quincena: only the current half month and what was not logged before it. The email links here. */
+const HALF_VIEW = new URLSearchParams(location.search).get("vista")==="quincena";
 
 function cardHTML(c, i, showCrop){
   const t=c.task, dose=doseText(t);
@@ -286,6 +291,41 @@ function renderPeriods(){
   }).join("");
 }
 
+/* Occurrences of the card's task that touch period p and are not in the log. Same rule as pending_in() in build_digest.py. */
+function pendingIn(c, p){
+  const t=c.task, sch=t.schedule, st=STATE.settings;
+  if(sch.type==="interval") return c.due>=p.start && c.due<=p.end ? [c] : [];
+  const track=fromISO(t.tracking_start || st.tracking_start || "1900-01-01"), co=t.coming_up_days ?? st.coming_up_days;
+  const dues=new Set((STATE.log||[]).filter(e=>e.task===t.id).map(e=>e.due)), y=parts(p.start).y;
+  return [y-1,y].map(yy=>occurrence(sch,yy))
+    .filter(([s,e])=>s<=p.end && e>=p.start && s>=track && !dues.has(iso(s)))
+    .map(([s,e])=>s===c.due ? c : {...c, due:s, dueEnd:e, daysUntil:s-TODAY, daysOverdue:TODAY-e,
+      status: t.optional?"asneeded" : TODAY>=s-co?"soon":"ok"});
+}
+
+function renderHalf(){
+  const p=periodOf(TODAY), all=CARDS;
+  const late=all.filter(c=>c.status==="overdue" || (c.status==="soon" && c.dueEnd<p.start)).sort(sortCards);
+  const now=all.flatMap(c=>pendingIn(c,p)).filter(c=>!late.includes(c));
+  CARDS=[...late,...now];  // openSheet() looks cards up here by position
+  const rows=now.map((c,i)=>({crop:c.task.crop, name:c.task.name, at:Math.max(c.due,p.start), html:cardHTML(c,late.length+i)}));
+  for(const m of STATE.milestones||[]){
+    for(const y of [parts(p.start).y-1, parts(p.start).y]){
+      const [s,e]=occurrence({type:"window",start:m.start,end:m.end},y);
+      if(s<=p.end && e>=p.start) rows.push({crop:m.crop, name:m.name, at:Math.max(s,p.start), html:milestoneHTML(m.name,s,e)});
+    }
+  }
+  let h=`<section class="period"><h2>${periodTitle(p)}</h2>`;
+  if(!rows.length) h+=`<div class="empty">Nada pendiente en esta quincena.</div>`;
+  for(const cid of new Set([...Object.keys(STATE.crops||{}), ...rows.map(r=>r.crop)])){
+    const rs=rows.filter(r=>r.crop===cid).sort((a,b)=>a.at-b.at || a.name.localeCompare(b.name));
+    if(rs.length) h+=`<h3 class="crop">${esc(cropLabel(cid))}</h3>`+rs.map(r=>r.html).join("");
+  }
+  h+=`</section><section class="period"><h2>De antes, sin registrar</h2>`;
+  h+=late.length ? late.map((c,i)=>cardHTML(c,i,true)).join("") : `<div class="empty">No hay tareas anteriores sin registrar.</div>`;
+  return h+`</section><a class="full" href="./">Ver el programa completo</a>`;
+}
+
 function renderNow(){
   const nO=CARDS.filter(c=>c.status==="overdue").length, nS=CARDS.filter(c=>c.status==="soon").length;
   let h=`<div class="summary">
@@ -331,6 +371,7 @@ function renderLog(){
 
 function render(){
   const m=document.getElementById("main");
+  if(HALF_VIEW){ m.innerHTML=renderHalf(); return; }
   m.innerHTML = TAB==="now"?renderNow() : TAB==="all"?renderAll() : renderLog();
   document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected", String(b.dataset.tab===TAB)));
 }
@@ -376,6 +417,8 @@ document.getElementById("scrim").onclick=closeSheet;
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeSheet(); });
 document.getElementById("main").addEventListener("click",e=>{ const b=e.target.closest(".card"); if(b) openSheet(Number(b.dataset.i)); });
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{ TAB=b.dataset.tab; render(); window.scrollTo(0,0); });
+
+if(HALF_VIEW){ document.querySelector("nav").hidden=true; document.title="Quincena · Huerto Lican Ray"; }
 
 /* ===== Load: fetch state.json from this site on every page load ===== */
 async function load(){
