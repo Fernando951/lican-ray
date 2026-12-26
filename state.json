@@ -18,6 +18,10 @@
         "Un puñado ≈ 70 g.",
         "Regla práctica Lican Ray para fertilizantes: 1ª aplicación en brotación; 2ª 5–6 semanas después (post floración/cuaja); 3ª (si aplica) 6–8 semanas después de la 2ª; postcosecha 2–3 semanas después de cosechar."
       ]
+    },
+    "arandano": {
+      "label": "Arándanos",
+      "notes": []
     }
   },
   "tasks": [
@@ -272,6 +276,25 @@
       },
       "trigger": "Solo si los brotes ya dejaron de alargarse",
       "notes": "Si los brotes siguen creciendo, esperar u omitir, para no provocar brotes tiernos antes del invierno."
+    },
+    {
+      "id": "arandano-poda-invernal",
+      "crop": "arandano",
+      "name": "Poda invernal de arándanos",
+      "category": "prune",
+      "schedule": {
+        "type": "window",
+        "start": {
+          "month": 7,
+          "day": 15
+        },
+        "end": {
+          "month": 8,
+          "day": 31
+        }
+      },
+      "trigger": "Planta en receso y antes de que se hinchen las yemas; elegir un día seco",
+      "notes": "Cortar a ras de suelo las ramas más viejas y poco productivas (de más de 4 años): unas 2 por planta cada invierno, no todas de una vez. Sacar también las secas o enfermas. Desinfectar la tijera y sellar los cortes gruesos con pasta de poda."
     }
   ],
   "retired_tasks": [
