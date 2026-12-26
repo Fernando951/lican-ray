@@ -43,6 +43,13 @@ h1 .plum{color:var(--plum)}
 .count.red{border-color:var(--red);background:var(--red-bg)} .count.red b{color:var(--red)}
 .count.amber{border-color:var(--amber-bar);background:var(--amber-bg)} .count.amber b{color:var(--amber)}
 h2{font-size:var(--fs-small);font-weight:700;color:var(--ink-2);margin:26px 0 10px}
+.period{margin:30px 0 0}
+.period>h2{font-size:22px;font-weight:800;color:var(--ink);margin:0 0 10px;padding-bottom:8px;border-bottom:2px solid var(--ink);
+  display:flex;justify-content:space-between;align-items:center;gap:10px;line-height:1.2}
+.period>h2 .now{flex:none;border-radius:var(--radius-pill);padding:4px 11px;font-size:14px;font-weight:700;background:var(--plum);color:#fff}
+.crop{font-size:19px;font-weight:700;color:var(--plum);margin:18px 0 10px;line-height:1.2}
+.croptag{font-size:var(--fs-small);font-weight:700;color:var(--plum);margin-bottom:4px}
+.cross{font-size:var(--fs-small);color:var(--ink-2);border-left:3px solid var(--line);padding:2px 0 2px 12px;margin:0 0 var(--gap)}
 .card{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--surface);
   border:1.5px solid var(--line);border-left:6px solid var(--line);border-radius:var(--radius-card);
   padding:14px 16px;margin:0 0 var(--gap);cursor:pointer}
@@ -200,24 +207,83 @@ function doseText(t){
   if(d.nuevos) p.push((d.viejos?"Nuevos: ":"Solo nuevos: ")+d.nuevos);
   return p.join(" · ");
 }
+const cropLabel = cid => ((STATE.crops||{})[cid]||{}).label || cid;
+const span = (s,e) => s===e ? fmtShort(s) : `${fmtShort(s)}–${fmtShort(e)}`;
 const esc = s => String(s).replace(/[&<>"']/g, ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+
+/* ===== Half-month periods (display only: 1–15 and 16–end of month) ===== */
+const MONTHS_LONG = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+function periodOf(n){
+  const p=parts(n), first=p.d<=15;
+  const start = n-p.d+(first?1:16);
+  const end = first ? n-p.d+15 : Date.UTC(p.y,p.m,0)/DAY;
+  return {start, end};
+}
+function periodTitle(p){
+  const a=parts(p.start), y=a.y===parts(TODAY).y?"":` ${a.y}`;
+  return `${a.d} al ${parts(p.end).d} de ${MONTHS_LONG[a.m-1]}${y}`;
+}
+/* Periods touched by [s,e]. The one holding most of its days is the main one (ties: the earliest). */
+function periodsFor(s,e){
+  const out=[];
+  for(let p=periodOf(s); p.start<=e; p=periodOf(p.end+1)) out.push({...p, days:Math.min(e,p.end)-Math.max(s,p.start)+1});
+  const main=out.reduce((a,b)=>b.days>a.days?b:a);
+  return out.map(p=>({...p, main:p===main}));
+}
 
 /* ===== Render ===== */
 let STATE=null, TODAY=null, CARDS=[], TAB="now";
 
-function cardHTML(c, i){
+function cardHTML(c, i, showCrop){
   const t=c.task, dose=doseText(t);
   const pct = c.status==="overdue" ? 100 : Math.max(0, Math.min(100, Math.round(100*(TODAY-c.periodStart)/Math.max(1,c.due-c.periodStart))));
   const last = c.lastDone!==null ? fmtShort(c.lastDone) : "—";
-  const due = c.due===c.dueEnd ? fmtShort(c.due) : `${fmtShort(c.due)}–${fmtShort(c.dueEnd)}`;
+  const due = span(c.due,c.dueEnd);
   return `<button class="card ${c.status}" data-i="${i}">
+    ${showCrop?`<div class="croptag">${esc(cropLabel(t.crop))}</div>`:""}
     <div class="top"><div class="name">${esc(t.name)}</div><span class="pill ${c.status}">${PILL[c.status]}</span></div>
     <div class="dates">${last} → ${due} <span class="cad">(${esc(cadence(t.schedule))})</span></div>
     <div class="sec">${esc(whenText(c))}</div>
+    ${t.also?`<div class="sec">También en: ${esc(t.also)}</div>`:""}
     ${dose?`<div class="sec">${esc(dose)}</div>`:""}
     ${t.trigger?`<div class="note">Cuándo: ${esc(t.trigger)}</div>`:""}
     <div class="gauge" aria-hidden="true"><i class="${c.status}" style="width:${pct}%"></i></div>
   </button>`;
+}
+
+function milestoneHTML(name,s,e){
+  return `<div class="milestone"><div class="mono">${span(s,e)}</div>${esc(name)}</div>`;
+}
+
+/* Everything not overdue, by half month and, inside each one, by crop. */
+function renderPeriods(){
+  const items=[];
+  CARDS.forEach((c,i)=>{ if(c.status!=="overdue") items.push({crop:c.task.crop, name:c.task.name, s:c.due, e:c.dueEnd, html:cardHTML(c,i)}); });
+  for(const m of STATE.milestones||[]){
+    const y=parts(TODAY).y, sch={type:"window",start:m.start,end:m.end};
+    const [s,e]=[y-1,y,y+1].map(yy=>occurrence(sch,yy)).find(o=>o[1]>=TODAY);
+    items.push({crop:m.crop, name:m.name, s, e, html:milestoneHTML(m.name,s,e)});
+  }
+  const now=periodOf(TODAY), periods=new Map([[now.start,{...now,rows:[]}]]);
+  for(const it of items){
+    for(const p of periodsFor(it.s,it.e)){
+      if(!p.main && p.end<TODAY) continue;
+      if(!periods.has(p.start)) periods.set(p.start,{start:p.start,end:p.end,rows:[]});
+      const html = p.main ? it.html
+        : `<div class="cross">${it.s>=p.start?"Empieza":"Continúa"}: ${esc(it.name)} (${span(it.s,it.e)})</div>`;
+      periods.get(p.start).rows.push({crop:it.crop, name:it.name, at:Math.max(it.s,p.start), html});
+    }
+  }
+  const order=[...new Set([...Object.keys(STATE.crops||{}), ...items.map(it=>it.crop)])];
+  return [...periods.values()].sort((a,b)=>a.start-b.start).map(p=>{
+    let h=`<section class="period"><h2>${periodTitle(p)}${p.start===now.start?`<span class="now">Ahora</span>`:""}</h2>`;
+    if(!p.rows.length) h+=`<div class="empty">Nada pendiente en este período.</div>`;
+    for(const cid of order){
+      const rows=p.rows.filter(x=>x.crop===cid).sort((a,b)=>a.at-b.at || a.name.localeCompare(b.name));
+      if(rows.length) h+=`<h3 class="crop">${esc(cropLabel(cid))}</h3>`+rows.map(x=>x.html).join("");
+    }
+    return h+`</section>`;
+  }).join("");
 }
 
 function renderNow(){
@@ -230,12 +296,9 @@ function renderNow(){
   if(issues.length){
     h+=`<h2>Problemas abiertos</h2>`+issues.map(i=>`<div class="logrow"><div class="mono">${i.status==="open"?"abierto":"evaluar"}${i.opened?` · ${fmtShort(fromISO(i.opened))}`:""}</div><div class="t">${esc(i.title)}</div>${i.notes?`<div class="note">${esc(i.notes)}</div>`:""}</div>`).join("");
   }
-  const sorted=CARDS.map((c,i)=>[c,i]).sort((a,b)=>sortCards(a[0],b[0]));
-  const att=sorted.filter(([c])=>c.status==="overdue"||c.status==="soon");
-  const rest=sorted.filter(([c])=>!(c.status==="overdue"||c.status==="soon"));
-  h+=`<h2>Requiere atención</h2>`;
-  h+= att.length ? att.map(([c,i])=>cardHTML(c,i)).join("") : `<div class="empty">Nada pendiente para los próximos días.</div>`;
-  h+=`<h2>Más adelante</h2>`+rest.map(([c,i])=>cardHTML(c,i)).join("");
+  const late=CARDS.map((c,i)=>[c,i]).filter(([c])=>c.status==="overdue").sort((a,b)=>sortCards(a[0],b[0]));
+  if(late.length) h+=`<h2>Vencidas</h2>`+late.map(([c,i])=>cardHTML(c,i,true)).join("");
+  h+=renderPeriods();
   return h;
 }
 
@@ -245,13 +308,13 @@ function renderAll(){
   const ids=[...new Set(CARDS.map(c=>c.task.crop))];
   for(const cid of ids){
     const crop=crops[cid]||{label:cid};
-    h+=`<h2>${esc(crop.label)}</h2>`;
+    h+=`<h2 class="crop">${esc(crop.label)}</h2>`;
     h+=CARDS.map((c,i)=>[c,i]).filter(([c])=>c.task.crop===cid).sort((a,b)=>a[0].due-b[0].due).map(([c,i])=>cardHTML(c,i)).join("");
     const ms=(STATE.milestones||[]).filter(m=>m.crop===cid);
     if(ms.length){
       h+=`<h2>Hitos · ${esc(crop.label)}</h2>`+ms.map(m=>{
         const [s,e]=occurrence({type:"window",start:m.start,end:m.end},parts(TODAY).y);
-        return `<div class="milestone"><div class="mono">${s===e?fmtShort(s):fmtShort(s)+"–"+fmtShort(e)}</div>${esc(m.name)}</div>`;
+        return milestoneHTML(m.name,s,e);
       }).join("");
     }
     if(crop.notes && crop.notes.length) h+=crop.notes.map(n=>`<div class="note" style="margin-bottom:8px">${esc(n)}</div>`).join("");
@@ -292,6 +355,7 @@ function openSheet(i){
     <h3 id="sheetTitle">${esc(t.name)}</h3>
     <span class="pill ${c.status}">${PILL[c.status]}</span>
     <dl class="kv">
+      <dt>Cultivo</dt><dd>${esc(cropLabel(t.crop))}${t.also?`. También en: ${esc(t.also)}`:""}</dd>
       <dt>Próxima vez</dt><dd class="mono">${due} · ${esc(whenText(c))}</dd>
       <dt>Frecuencia</dt><dd>${esc(cadence(t.schedule))}</dd>
       ${doseH}

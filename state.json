@@ -37,6 +37,7 @@
     {
       "id": "cu-aceite-1",
       "crop": "ciruelo",
+      "also": "3 perales",
       "name": "Oxicloruro de Cu + aceite Springhill (1ª)",
       "category": "spray",
       "schedule": {
@@ -105,6 +106,7 @@
     {
       "id": "bravo-720",
       "crop": "ciruelo",
+      "also": "perales",
       "name": "Bravo 720",
       "category": "spray",
       "schedule": {
@@ -245,6 +247,7 @@
     {
       "id": "magister",
       "crop": "ciruelo",
+      "also": "todos los frutales",
       "name": "Magister 20 (solo si hay arañita roja)",
       "category": "spray",
       "optional": true,
