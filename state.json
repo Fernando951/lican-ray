@@ -25,6 +25,12 @@
         "Plantas de unos 20 años (2026).",
         "Antes de bajar la urea a 25 g en 2028, medir los brotes: lo ideal es que crezcan 25 a 30 cm por temporada. Si crecen menos, mantener 35 g."
       ]
+    },
+    "zarzaparrilla": {
+      "label": "Zarzaparrilla",
+      "notes": [
+        "Si hay muchas ramas de más de 3 años, renovarlas de a poco, en 2 o 3 inviernos."
+      ]
     }
   },
   "tasks": [
@@ -358,6 +364,56 @@
       "dose": "35 g de urea por planta en 2027; 25 g desde 2028",
       "trigger": "Unas 4 semanas después de la 2ª",
       "notes": "Esparcir bajo la copa, sin amontonar junto a la base, y regar después. Última dosis de nitrógeno: no aplicar desde enero, para evitar brotes débiles antes del invierno."
+    },
+    {
+      "id": "zarzaparrilla-poda-invernal",
+      "crop": "zarzaparrilla",
+      "name": "Poda invernal de zarzaparrilla",
+      "category": "prune",
+      "tracking_start": "2027-01-01",
+      "schedule": {
+        "type": "window",
+        "start": {
+          "month": 8,
+          "day": 15
+        },
+        "end": {
+          "month": 8,
+          "day": 31
+        }
+      },
+      "trigger": "Planta en receso, antes de que brote; elegir un día seco",
+      "notes": "Sacar a ras de suelo las ramas de más de 3 años y las débiles, secas o enfermas. Dejar 9 a 12 ramas por planta: 3 o 4 de cada edad (1, 2 y 3 años)."
+    },
+    {
+      "id": "zarzaparrilla-urea-1",
+      "crop": "zarzaparrilla",
+      "name": "Urea en zarzaparrilla (1ª, septiembre)",
+      "category": "fertilize",
+      "tracking_start": "2027-01-01",
+      "schedule": {
+        "type": "date",
+        "month": 9,
+        "day": 15
+      },
+      "dose": "20 g de urea por planta",
+      "trigger": "Al inicio de la brotación",
+      "notes": "Esparcir bajo la copa, sin amontonar junto a la base, y regar después. Evitar días con lluvia fuerte pronosticada."
+    },
+    {
+      "id": "zarzaparrilla-urea-2",
+      "crop": "zarzaparrilla",
+      "name": "Urea en zarzaparrilla (2ª, octubre)",
+      "category": "fertilize",
+      "tracking_start": "2027-01-01",
+      "schedule": {
+        "type": "date",
+        "month": 10,
+        "day": 15
+      },
+      "dose": "20 g de urea por planta",
+      "trigger": "Unas 4 semanas después de la 1ª",
+      "notes": "Esparcir bajo la copa, sin amontonar junto a la base, y regar después. Evitar días con lluvia fuerte pronosticada. Última dosis de la temporada."
     }
   ],
   "retired_tasks": [
@@ -425,6 +481,18 @@
       "end": {
         "month": 10,
         "day": 12
+      }
+    },
+    {
+      "crop": "zarzaparrilla",
+      "name": "COSECHA DE ZARZAPARRILLA",
+      "start": {
+        "month": 12,
+        "day": 10
+      },
+      "end": {
+        "month": 12,
+        "day": 10
       }
     }
   ],
