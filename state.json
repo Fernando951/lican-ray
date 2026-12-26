@@ -87,15 +87,58 @@
       "notes": "Aplicar a maderas, mojar bien. También a 3 perales."
     },
     {
-      "id": "poda-invernal",
+      "id": "ciruelo-poda-tempraneros",
       "crop": "ciruelo",
-      "name": "Poda invernal",
+      "name": "Poda principal de ciruelos tempraneros",
       "category": "prune",
+      "tracking_start": "2027-01-01",
+      "schedule": {
+        "type": "window",
+        "start": {
+          "month": 2,
+          "day": 10
+        },
+        "end": {
+          "month": 2,
+          "day": 28
+        }
+      },
+      "trigger": "Después de su cosecha (antes del 5 de febrero), en un día seco",
+      "notes": "Viejos: sacar enteras las ramas secas, enfermas, débiles, cruzadas o muy verticales; para acortar, usar rebajes; repartir los cortes grandes en 2 o 3 veranos. Nuevos: copa abierta con 3 o 4 ramas principales y centro despejado; podar poco."
+    },
+    {
+      "id": "ciruelo-poda-tardios",
+      "crop": "ciruelo",
+      "name": "Poda principal de ciruelos tardíos",
+      "category": "prune",
+      "tracking_start": "2027-01-01",
+      "schedule": {
+        "type": "window",
+        "start": {
+          "month": 3,
+          "day": 1
+        },
+        "end": {
+          "month": 3,
+          "day": 15
+        }
+      },
+      "trigger": "Después de su cosecha (antes del 28 de febrero), en un día seco y sin lluvia pronosticada. Mientras antes, mejor: las esporas del plateado, un hongo de la madera, aumentan en otoño",
+      "notes": "Viejos: sacar enteras las ramas secas, enfermas, débiles, cruzadas o muy verticales; para acortar, usar rebajes; repartir los cortes grandes en 2 o 3 veranos. Nuevos: copa abierta con 3 o 4 ramas principales y centro despejado; podar poco. Si marzo viene lluvioso, dejar los cortes grandes para el verano siguiente."
+    },
+    {
+      "id": "ciruelo-ramas-secas",
+      "crop": "ciruelo",
+      "name": "Sacar ramas secas o quebradas en ciruelos",
+      "category": "prune",
+      "tracking_start": "2027-01-01",
       "schedule": {
         "type": "date",
         "month": 7,
         "day": 15
-      }
+      },
+      "trigger": "Solo ramas secas o quebradas, en un día seco",
+      "notes": "No cortar ramas vivas en invierno: aumenta el riesgo de plateado. La poda principal se hace después de la cosecha."
     },
     {
       "id": "fosforo",
@@ -938,6 +981,10 @@
     {
       "id": "n-prebrotacion",
       "name": "Nitrógeno pre brotación"
+    },
+    {
+      "id": "poda-invernal",
+      "name": "Poda invernal"
     }
   ],
   "milestones": [
@@ -975,6 +1022,18 @@
       "end": {
         "month": 2,
         "day": 5
+      }
+    },
+    {
+      "crop": "ciruelo",
+      "name": "Fin de cosecha de ciruelos tardíos",
+      "start": {
+        "month": 2,
+        "day": 28
+      },
+      "end": {
+        "month": 2,
+        "day": 28
       }
     },
     {
