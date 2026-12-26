@@ -210,7 +210,7 @@
     {
       "id": "magister",
       "crop": "ciruelo",
-      "name": "Magister 20 (opcional)",
+      "name": "Magister 20 (solo si hay arañita roja)",
       "category": "spray",
       "optional": true,
       "schedule": {
@@ -218,8 +218,8 @@
         "month": 12,
         "day": 10
       },
-      "dose": "10 cc / 10 L",
-      "trigger": "Revisar daño por arañita roja; validar necesidad",
+      "dose": "4 a 5 cc / 10 L",
+      "trigger": "Solo si se ve arañita roja en las hojas (revisar el envés); si no hay, no aplicar",
       "notes": "Aplicar a todos los frutales. 3 estanques, mojar hojas."
     },
     {
@@ -372,6 +372,13 @@
       "due": "2026-11-24",
       "done": "2026-11-24",
       "note": "Fecha aproximada (la programada). Fernando confirmó el 25-dic-2026 que se hizo."
+    },
+    {
+      "task": "magister",
+      "due": "2026-12-10",
+      "done": "2026-12-10",
+      "note": "No se aplicó esta temporada",
+      "skipped": true
     }
   ],
   "issues": []
