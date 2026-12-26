@@ -22,7 +22,8 @@
     "arandano": {
       "label": "Arándanos",
       "notes": [
-        "Plantas de unos 20 años (2026)."
+        "Plantas de unos 20 años (2026).",
+        "Antes de bajar la urea a 25 g en 2028, medir los brotes: lo ideal es que crezcan 25 a 30 cm por temporada. Si crecen menos, mantener 35 g."
       ]
     }
   },
@@ -297,6 +298,66 @@
       },
       "trigger": "Planta en receso, antes del primer tejido verde; elegir un día seco",
       "notes": "Eliminar 1 o 2 ramas por planta, las más viejas, cortando a ras de suelo. Eliminar los brotes débiles y las ramas secas o enfermas. Dejar 10 a 15 ramas productivas de distintas edades, incluidos 1 o 2 brotes nuevos y vigorosos de la base para reemplazar las que se sacan. Si hay más de 15, bajar de a poco, en varios inviernos. Desinfectar la tijera y sellar los cortes gruesos con pasta de poda."
+    },
+    {
+      "id": "arandano-potasio",
+      "crop": "arandano",
+      "name": "Sulfato de potasio en arándanos",
+      "category": "fertilize",
+      "tracking_start": "2027-01-01",
+      "schedule": {
+        "type": "date",
+        "month": 9,
+        "day": 15
+      },
+      "dose": "50 g de sulfato de potasio por planta",
+      "trigger": "Primeros asomos de tejido verde",
+      "notes": "Esparcir bajo la copa, sin amontonar junto a la base, y regar después. No usar cloruro de potasio. Reemplaza al nitrato de potasio. Sin urea en esta fecha."
+    },
+    {
+      "id": "arandano-urea-1",
+      "crop": "arandano",
+      "name": "Urea en arándanos (1ª, octubre)",
+      "category": "fertilize",
+      "tracking_start": "2027-01-01",
+      "schedule": {
+        "type": "date",
+        "month": 10,
+        "day": 15
+      },
+      "dose": "35 g de urea por planta en 2027; 25 g desde 2028",
+      "trigger": "En plena floración",
+      "notes": "Esparcir bajo la copa, sin amontonar junto a la base, y regar después. Evitar días con lluvia fuerte pronosticada. Si el pH del suelo es mayor a 5,5, conviene sulfato de amonio en vez de urea."
+    },
+    {
+      "id": "arandano-urea-2",
+      "crop": "arandano",
+      "name": "Urea en arándanos (2ª, noviembre)",
+      "category": "fertilize",
+      "tracking_start": "2027-01-01",
+      "schedule": {
+        "type": "date",
+        "month": 11,
+        "day": 10
+      },
+      "dose": "35 g de urea por planta en 2027; 25 g desde 2028",
+      "trigger": "Unas 4 semanas después de la 1ª",
+      "notes": "Esparcir bajo la copa, sin amontonar junto a la base, y regar después. Evitar días con lluvia fuerte pronosticada."
+    },
+    {
+      "id": "arandano-urea-3",
+      "crop": "arandano",
+      "name": "Urea en arándanos (3ª, diciembre)",
+      "category": "fertilize",
+      "tracking_start": "2027-01-01",
+      "schedule": {
+        "type": "date",
+        "month": 12,
+        "day": 5
+      },
+      "dose": "35 g de urea por planta en 2027; 25 g desde 2028",
+      "trigger": "Unas 4 semanas después de la 2ª",
+      "notes": "Esparcir bajo la copa, sin amontonar junto a la base, y regar después. Última dosis de nitrógeno: no aplicar desde enero, para evitar brotes débiles antes del invierno."
     }
   ],
   "retired_tasks": [
