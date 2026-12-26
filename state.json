@@ -49,7 +49,8 @@
       "label": "Perales asiáticos",
       "notes": [
         "Árboles de unos 5 años (2026), de varias variedades, que aún no entran en producción: podar poco y no despuntar, para no atrasar la fruta.",
-        "Se recuperan de una plaga que daña las hojas en diciembre y febrero."
+        "Se recuperan de una plaga que daña las hojas en diciembre y febrero.",
+        "Fertilización 2027: sin urea ni nitrato de potasio, porque los brotes de 2026 pasaron de 60 cm. Decidir la de 2028 con la medición de brotes de marzo de 2028."
       ]
     }
   },
@@ -722,6 +723,37 @@
       },
       "trigger": "Una vez por semana",
       "notes": "Mirar ambas caras de las hojas una vez por semana durante todo el período. Buscar larvas parecidas a babosas, oscuras y brillantes, de hasta 1 cm, y hojas comidas donde quedan solo las nervaduras. Si hay pocas, sacarlas a mano o botarlas con un chorro fuerte de agua. Marcar como hecha al terminar el período."
+    },
+    {
+      "id": "manzano-fert-1",
+      "crop": "manzano",
+      "name": "Urea + nitrato de potasio en manzanos (octubre)",
+      "category": "fertilize",
+      "tracking_start": "2027-10-01",
+      "schedule": {
+        "type": "date",
+        "month": 10,
+        "day": 20
+      },
+      "dose": "80 g de urea (algo más de 1 puñado) + 80 g de nitrato de potasio (algo más de 1 puñado) por árbol",
+      "trigger": "Terminada la floración, al caer los pétalos",
+      "notes": "Esparcir bajo la copa, sin amontonar junto al tronco, y regar después. Evitar días con lluvia fuerte pronosticada. Si los brotes medidos en marzo pasan de 60 cm, no aplicar."
+    },
+    {
+      "id": "manzano-fert-2",
+      "crop": "manzano",
+      "name": "Urea + nitrato de potasio en manzanos (noviembre, solo si falta vigor)",
+      "category": "fertilize",
+      "optional": true,
+      "tracking_start": "2027-10-01",
+      "schedule": {
+        "type": "date",
+        "month": 11,
+        "day": 10
+      },
+      "dose": "80 g de urea (algo más de 1 puñado) + 80 g de nitrato de potasio (algo más de 1 puñado) por árbol",
+      "trigger": "Solo si los brotes medidos en marzo miden menos de 40 cm; si no, no aplicar",
+      "notes": "Esparcir bajo la copa, sin amontonar junto al tronco, y regar después. Evitar días con lluvia fuerte pronosticada. Última dosis de la temporada."
     }
   ],
   "retired_tasks": [
