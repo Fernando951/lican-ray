@@ -1,12 +1,12 @@
 name: Weekly digest
-# Recomputes digest.json and alerts.json daily, on Monday mornings before the weekly email,
+# Recomputes digest.json and alerts.json daily, on the 1st and 16th before the half-month email,
 # and whenever state.json or the script changes.
 on:
   schedule:
     # GitHub delays scheduled runs (on 28 Sep 2026 the 08:00 run started at 15:02),
-    # so run daily and retry on Monday mornings, avoiding minute 0.
+    # so run daily and retry on the mornings of the 1st and 16th, avoiding minute 0.
     - cron: "41 4 * * *"
-    - cron: "17 7,9 * * 1"
+    - cron: "17 7,9 1,16 * *"
   push:
     branches: [main]
     paths: [state.json, build_digest.py]

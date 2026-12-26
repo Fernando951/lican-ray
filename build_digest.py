@@ -3,8 +3,12 @@
 
 Reads state.json from this repo (moved here from the secret Gist on 2026-09-28) and writes
 digest.json and alerts.json. If state.json is missing, it is copied once from the Gist.
-Runs (a) in Claude's sandbox after every data change and (b) every Monday in GitHub Actions
-(.github/workflows/weekly-digest.yml), so the Monday email never reads a stale summary.
+Runs (a) in Claude's sandbox after every data change and (b) every day in GitHub Actions
+(.github/workflows/weekly-digest.yml), so the emails never read a stale summary.
+
+The email goes out on the 1st and the 16th. Its text is ready to send in digest.json, under
+"half_months": one entry for the current half month and one for the next, so the right one is there
+even if the last run was the day before.
 
 IMPORTANT: index.html has its own copy of this logic in JavaScript. The two do not share code.
 If you change due dates, status thresholds, sorting or grouping here, change index.html too.
@@ -18,6 +22,8 @@ DASHBOARD = "https://fernando951.github.io/lican-ray/"
 DONE_RECENT_DAYS = 14
 HORIZON_DAYS = 30
 MONTHS = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"]
+MONTHS_LONG = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre",
+               "noviembre","diciembre"]
 STATUS_RANK = {"overdue": 0, "soon": 1, "ok": 2, "asneeded": 2}
 
 
@@ -207,6 +213,110 @@ def build(state, today):
     return digest, alerts_doc
 
 
+# ---------- Half-month email (plain text) ----------
+def half_month(d):
+    """The half month that holds d: 1-15 or 16-end of month."""
+    if d.day <= 15:
+        return d.replace(day=1), d.replace(day=15)
+    next_month = (d.replace(day=28) + timedelta(days=4)).replace(day=1)
+    return d.replace(day=16), next_month - timedelta(days=1)
+
+
+def span(s, e):
+    if s == e:
+        return f"{s.day} {MONTHS[s.month-1]}"
+    if (s.year, s.month) == (e.year, e.month):
+        return f"{s.day} al {e.day} {MONTHS[e.month-1]}"
+    return f"{s.day} {MONTHS[s.month-1]} al {e.day} {MONTHS[e.month-1]}"
+
+
+def pending_in(task, state, start, end, today):
+    """Occurrences of task that touch [start, end] and are not in the log."""
+    sch = task["schedule"]
+    if sch["type"] == "interval":
+        c = compute(task, state, today)
+        return [(c["due"], c["due_end"])] if start <= c["due"] <= end else []
+    track = date.fromisoformat(task.get("tracking_start") or state["settings"].get("tracking_start", "1900-01-01"))
+    dues = {e.get("due") for e in state.get("log", []) if e["task"] == task["id"]}
+    occ = [occurrence(sch, y) for y in range(start.year - 1, end.year + 1)]
+    return [(s, e) for s, e in occ if s <= end and e >= start and s >= track and s.isoformat() not in dues]
+
+
+def half_month_email(state, start, end, today):
+    crops = state.get("crops", {})
+    order = list(crops)
+    order += [x["crop"] for x in state["tasks"] + state.get("milestones", []) if x["crop"] not in order]
+    order = list(dict.fromkeys(order))
+    label = lambda cid: crops.get(cid, {}).get("label", cid)
+
+    def lines(task, head):
+        out = ["- " + head]
+        if task.get("also"):
+            out.append("  También en: " + task["also"])
+        dose = dose_text(task)
+        if dose:
+            out += ["  " + ("Dosis: " if isinstance(task["dose"], str) else "") + x for x in dose.split("\n")]
+        if task.get("trigger"):
+            out.append("  Cuándo: " + task["trigger"])
+        return out
+
+    before, late = [], set()  # not logged and already over: overdue, or ended before this half month
+    for t in state["tasks"]:
+        c = compute(t, state, today)
+        if c["status"] == "overdue" or (c["status"] == "soon" and c["due_end"] < start):
+            late.add((t["id"], c["due"]))
+            before.append((c["due_end"], f"- {label(t['crop'])}: {t['name']} "
+                                         f"({span(c['due'], c['due_end'])} {c['due_end'].year})"))
+
+    body = [f"{start.day} AL {end.day} DE {MONTHS_LONG[start.month-1].upper()} DE {start.year}", ""]
+    empty = True
+    for cid in order:
+        rows = []
+        for t in state["tasks"]:
+            if t["crop"] != cid:
+                continue
+            for s, e in pending_in(t, state, start, end, today):
+                if (t["id"], s) not in late:
+                    tag = " [según necesidad]" if t.get("optional") else ""
+                    rows.append((max(s, start), 1, t["name"], lines(t, f"{span(s, e)}: {t['name']}{tag}")))
+        for m in state.get("milestones", []):
+            if m["crop"] != cid:
+                continue
+            for y in range(start.year - 1, end.year + 1):
+                s, e = occurrence({"type": "window", "start": m["start"], "end": m["end"]}, y)
+                if s <= end and e >= start:
+                    rows.append((max(s, start), 0, m["name"], [f"* Hito, {span(s, e)}: {m['name']}"]))
+        if rows:
+            empty = False
+            body.append(label(cid).upper())
+            for *_, ls in sorted(rows):
+                body += ls
+            body.append("")
+    if empty:
+        body += ["Nada pendiente en este medio mes.", ""]
+
+    if before:  # one line each and after the half month, so a long list does not hide it
+        body += ["DE ANTES, SIN REGISTRAR COMO HECHAS", *(x for _, x in sorted(before)), ""]
+
+    issues = [i for i in state.get("issues", []) if i.get("status") in ("open", "evaluate")]
+    if issues:
+        issues.sort(key=lambda i: (0 if i["status"] == "open" else 1, i.get("opened", "")))
+        body.append("PROBLEMAS ABIERTOS")
+        body += [f"- {i.get('title', '')}{'' if i['status'] == 'open' else ' (evaluar)'}" for i in issues]
+        body.append("")
+    body += ["Panel: " + DASHBOARD, "Cuéntale a Claude qué hiciste para actualizar."]
+    return {"start": start.isoformat(), "end": end.isoformat(),
+            "subject": f"🌳 Huerto Lican Ray · {start.day} al {end.day} de {MONTHS_LONG[start.month-1]} de {start.year}",
+            "body": "\n".join(body)}
+
+
+def half_months(state, today):
+    start, end = half_month(today)
+    nxt = half_month(end + timedelta(days=1))
+    # The next one is written as it will look on its first day
+    return [half_month_email(state, start, end, today), half_month_email(state, *nxt, nxt[0])]
+
+
 # ---------- Email HTML (inline styles: Gmail ignores <style> blocks) ----------
 C = {"ink": "#16211B", "ink2": "#4A5650", "line": "#DCE1DC", "bg": "#FBFBF8", "plum": "#5A2346",
      "red": "#B3261E", "redbg": "#FCE8E6", "amber": "#8A4B00", "amberbar": "#D98A1C", "amberbg": "#FDEFD3",
@@ -317,6 +427,7 @@ def main():
     state = load_state()
     today = datetime.now(ZoneInfo(state["settings"]["timezone"])).date()  # real date, never assumed
     digest, alerts = build(state, today)
+    digest["half_months"] = half_months(state, today)
     digest["email_html"] = email_html(digest, today)
     out = sys.argv[1] if len(sys.argv) > 1 else "."
     with open(os.path.join(out, "digest.json"), "w", encoding="utf-8") as f:
