@@ -19,6 +19,7 @@ from zoneinfo import ZoneInfo
 
 GIST_ID = "fb784b2ee123ed26dbd339f003984d65"
 DASHBOARD = "https://fernando951.github.io/lican-ray/"
+HALF_VIEW = DASHBOARD + "?vista=quincena"
 DONE_RECENT_DAYS = 14
 HORIZON_DAYS = 30
 MONTHS = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"]
@@ -304,7 +305,7 @@ def half_month_email(state, start, end, today):
         body.append("PROBLEMAS ABIERTOS")
         body += [f"- {i.get('title', '')}{'' if i['status'] == 'open' else ' (evaluar)'}" for i in issues]
         body.append("")
-    body += ["Panel: " + DASHBOARD, "Cuéntale a Claude qué hiciste para actualizar."]
+    body += ["Ver esta quincena: " + HALF_VIEW, "Programa completo: " + DASHBOARD, "Cuéntale a Claude qué hiciste para actualizar."]
     return {"start": start.isoformat(), "end": end.isoformat(),
             "subject": f"🌳 Huerto Lican Ray · {start.day} al {end.day} de {MONTHS_LONG[start.month-1]} de {start.year}",
             "body": "\n".join(body)}
