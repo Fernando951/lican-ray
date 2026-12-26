@@ -103,7 +103,7 @@
         "viejos": "140 g urea (2 puñados colmados)",
         "nuevos": "120 g urea (casi 2 puñados)"
       },
-      "notes": "4 puñados viejos, dos puñados a jóvenes."
+      "notes": "2 puñados viejos, dos puñados a jóvenes."
     },
     {
       "id": "bravo-720",
@@ -127,7 +127,7 @@
       "schedule": {
         "type": "date",
         "month": 9,
-        "day": 18
+        "day": 16
       },
       "dose": "1,5 g / 10 L",
       "trigger": "Con brotes verdes, una vez se observe plaga",
@@ -141,7 +141,7 @@
       "schedule": {
         "type": "date",
         "month": 9,
-        "day": 25
+        "day": 13
       },
       "dose": {
         "viejos": "70 g urea + 270 g nitrato de potasio en ~20 L; regar antes",
@@ -245,6 +245,7 @@
         "day": 14
       },
       "dose": {
+        "viejos": "50 g urea + 150 g nitrato (2 puñados colmados) en ~20 L; regar antes e idealmente después (sin que escurra)",
         "nuevos": "50 g urea + 75 g nitrato en ~20 L; regar antes e idealmente después (sin que escurra)"
       }
     }
