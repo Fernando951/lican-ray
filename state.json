@@ -58,7 +58,8 @@
       "label": "Guindos",
       "notes": [
         "Árboles de 2 años (2026), en formación.",
-        "El 15 de noviembre de 2026 se aplicó Captan por hojas amarillas con puntos negros. Hongo sin confirmar; por los síntomas podría ser la mancha foliar del cerezo (Blumeriella jaapii)."
+        "El 15 de noviembre de 2026 se aplicó Captan por hojas amarillas con puntos negros. Hongo sin confirmar; por los síntomas podría ser la mancha foliar del cerezo (Blumeriella jaapii).",
+        "Cuando ya produzcan: renovar cada año unas pocas laterales viejas y peladas, cortándolas a un tocón de unos 10 cm para que salga un brote nuevo. La fruta sale sobre todo en madera de 2 años o más, en dardos, y también en la base de los brotes del año anterior."
       ]
     }
   },
@@ -904,6 +905,26 @@
       },
       "trigger": "Hojas amarillas con puntos negros, o manchas nuevas en hojas que estaban sanas",
       "notes": "Captan previene: protege las hojas sanas, no cura las manchadas. Repetir solo si aparecen manchas nuevas. Una etiqueta SAG de Captan 80 WG para guindo indica 8 a 10 días entre aplicaciones y máximo 2 por temporada. No mezclar con aceites ni con productos alcalinos, como el jabón potásico. Seguir siempre la dosis y las indicaciones del envase."
+    },
+    {
+      "id": "guindo-poda-verano",
+      "crop": "guindo",
+      "name": "Poda de formación de guindos",
+      "category": "prune",
+      "tracking_start": "2027-01-01",
+      "schedule": {
+        "type": "window",
+        "start": {
+          "month": 2,
+          "day": 1
+        },
+        "end": {
+          "month": 2,
+          "day": 15
+        }
+      },
+      "trigger": "Día seco y sin lluvia pronosticada para la semana siguiente. No podar en invierno: el frío y la lluvia facilitan el cáncer bacterial en los cortes",
+      "notes": "Dejar una guía central, sin despuntarla. Elegir unas 4 ramas principales de ángulo abierto, repartidas alrededor del tronco y separadas al menos 15 cm en altura; la más baja, a 50 o 60 cm del suelo. Sacar enteras las ramas secas, enfermas o cruzadas, las muy verticales que compitan con la guía y los brotes del pie. Si una buena rama está muy vertical, inclinarla en vez de cortarla. Dejar enteras las demás laterales, sin despuntar. Cortar poco: si el árbol perdió muchas hojas, sacar solo lo seco o enfermo. Si aún no hay 4 ramas buenas, completarlas el verano siguiente."
     }
   ],
   "retired_tasks": [
