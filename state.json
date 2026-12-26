@@ -128,8 +128,8 @@
         "day": 15
       },
       "dose": {
-        "viejos": "70 g urea (1 puñado) + 270 g nitrato de potasio en ~20 L; regar antes y después (sin que escurra)",
-        "nuevos": "70 g urea (1 puñado) + 140 g nitrato de potasio en ~20 L; regar antes y después (sin que escurra)"
+        "viejos": "70 g urea (1 puñado) + 70 g nitrato de potasio (1 puñado) en ~20 L; regar antes y después (sin que escurra)",
+        "nuevos": "70 g urea (1 puñado) + 35 g nitrato de potasio (½ puñado) en ~20 L; regar antes y después (sin que escurra)"
       },
       "trigger": "Al ver las primeras hojas verdes, no por la fecha",
       "notes": "Si las hojas vienen atrasadas, esperar. Evitar días con lluvia fuerte pronosticada."
@@ -173,7 +173,7 @@
     {
       "id": "urea-octubre",
       "crop": "ciruelo",
-      "name": "Urea (2ª, octubre)",
+      "name": "Urea + nitrato de potasio (2ª, octubre)",
       "category": "fertilize",
       "tracking_start": "2027-01-01",
       "schedule": {
@@ -182,8 +182,8 @@
         "day": 20
       },
       "dose": {
-        "viejos": "70 g urea (1 puñado) en ~20 L; regar antes y después (sin que escurra)",
-        "nuevos": "60 g urea en ~20 L; regar antes y después (sin que escurra)"
+        "viejos": "70 g urea (1 puñado) + 140 g nitrato de potasio (2 puñados) en ~20 L; regar antes y después (sin que escurra)",
+        "nuevos": "60 g urea + 70 g nitrato de potasio (1 puñado) en ~20 L; regar antes y después (sin que escurra)"
       },
       "trigger": "Unas 5 semanas después de la 1ª",
       "notes": "Evitar días con lluvia fuerte pronosticada."
@@ -203,7 +203,7 @@
     {
       "id": "urea-noviembre",
       "crop": "ciruelo",
-      "name": "Urea (3ª, noviembre)",
+      "name": "Urea + nitrato de potasio (3ª, noviembre)",
       "category": "fertilize",
       "tracking_start": "2027-01-01",
       "schedule": {
@@ -212,8 +212,8 @@
         "day": 10
       },
       "dose": {
-        "viejos": "70 g urea (1 puñado) en ~20 L; regar antes y después (sin que escurra)",
-        "nuevos": "60 g urea en ~20 L; regar antes y después (sin que escurra)"
+        "viejos": "70 g urea (1 puñado) + 140 g nitrato de potasio (2 puñados) en ~20 L; regar antes y después (sin que escurra)",
+        "nuevos": "60 g urea + 70 g nitrato de potasio (1 puñado) en ~20 L; regar antes y después (sin que escurra)"
       },
       "trigger": "Unas 3 semanas después de la 2ª",
       "notes": "Última dosis antes de la cosecha."
@@ -267,8 +267,8 @@
         "day": 14
       },
       "dose": {
-        "viejos": "50 g urea + 150 g nitrato (2 puñados colmados) en ~20 L; regar antes e idealmente después (sin que escurra)",
-        "nuevos": "50 g urea + 75 g nitrato en ~20 L; regar antes e idealmente después (sin que escurra)"
+        "viejos": "50 g urea + 70 g nitrato de potasio (1 puñado; solo en febrero de 2027, 150 g) en ~20 L; regar antes y después (sin que escurra)",
+        "nuevos": "50 g urea + 35 g nitrato de potasio (½ puñado; solo en febrero de 2027, 75 g) en ~20 L; regar antes y después (sin que escurra)"
       },
       "trigger": "Solo si los brotes ya dejaron de alargarse",
       "notes": "Si los brotes siguen creciendo, esperar u omitir, para no provocar brotes tiernos antes del invierno."
