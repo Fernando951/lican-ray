@@ -755,6 +755,50 @@
       "dose": "80 g de urea (algo más de 1 puñado) + 80 g de nitrato de potasio (algo más de 1 puñado) por árbol",
       "trigger": "Solo si los brotes medidos en marzo miden menos de 40 cm; si no, no aplicar",
       "notes": "Esparcir bajo la copa, sin amontonar junto al tronco, y regar después. Evitar días con lluvia fuerte pronosticada. Última dosis de la temporada."
+    },
+    {
+      "id": "peral-carbaryl-dic",
+      "crop": "peral",
+      "name": "Carbaryl en perales asiáticos (solo si hay ataque masivo de chape, diciembre-enero)",
+      "category": "spray",
+      "optional": true,
+      "tracking_start": "2026-12-26",
+      "schedule": {
+        "type": "window",
+        "start": {
+          "month": 12,
+          "day": 28
+        },
+        "end": {
+          "month": 1,
+          "day": 10
+        }
+      },
+      "dose": "10 g / 10 L (carbaryl 85 WP), mojando bien ambas caras de las hojas",
+      "trigger": "Solo si la revisión muestra larvas en gran parte del árbol y el jabón potásico no las controla; si no, no aplicar",
+      "notes": "Máximo 2 aplicaciones por temporada, sumando diciembre-enero y febrero, con al menos 14 días entre ellas. Esperar 10 días antes de cosechar. MUY TÓXICO PARA ABEJAS: no aplicar con flores cerca (árboles, maleza o jardín), avisar a los apicultores de la zona 48 horas antes y aplicar temprano en la mañana o al atardecer. No mezclar con jabón potásico: el carbaryl es incompatible con productos alcalinos. Usar guantes impermeables, botas de goma, máscara con filtro, antiparras y overol impermeable; no entrar al área tratada, ni dejar animales, por 24 horas. Al aplicar, anotar la fecha. Fuente: etiqueta SAG de Carbaryl S 85; seguir siempre la del envase."
+    },
+    {
+      "id": "peral-carbaryl-feb",
+      "crop": "peral",
+      "name": "Carbaryl en perales asiáticos (solo si hay ataque masivo de chape, febrero)",
+      "category": "spray",
+      "optional": true,
+      "tracking_start": "2026-12-26",
+      "schedule": {
+        "type": "window",
+        "start": {
+          "month": 2,
+          "day": 1
+        },
+        "end": {
+          "month": 2,
+          "day": 28
+        }
+      },
+      "dose": "10 g / 10 L (carbaryl 85 WP), mojando bien ambas caras de las hojas",
+      "trigger": "Segunda generación. Solo si la revisión muestra larvas en gran parte del árbol y el jabón potásico no las controla; si no, no aplicar",
+      "notes": "Máximo 2 aplicaciones por temporada, sumando diciembre-enero y febrero, con al menos 14 días entre ellas. Esperar 10 días antes de cosechar. MUY TÓXICO PARA ABEJAS: no aplicar con flores cerca (árboles, maleza o jardín), avisar a los apicultores de la zona 48 horas antes y aplicar temprano en la mañana o al atardecer. No mezclar con jabón potásico: el carbaryl es incompatible con productos alcalinos. Usar guantes impermeables, botas de goma, máscara con filtro, antiparras y overol impermeable; no entrar al área tratada, ni dejar animales, por 24 horas. Al aplicar, anotar la fecha. Fuente: etiqueta SAG de Carbaryl S 85; seguir siempre la del envase."
     }
   ],
   "retired_tasks": [
