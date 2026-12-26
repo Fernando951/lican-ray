@@ -146,7 +146,7 @@ function nextSeasonStart(active,n){
 function compute(task, state, today){
   const st=state.settings;
   const co = task.coming_up_days ?? st.coming_up_days, od = task.overdue_days ?? st.overdue_days;
-  const track = fromISO(st.tracking_start || "1900-01-01");
+  const track = fromISO(task.tracking_start || st.tracking_start || "1900-01-01");
   const entries = (state.log||[]).filter(e=>e.task===task.id);
   const dues = new Set(entries.map(e=>e.due));
   const done = entries.filter(e=>!e.skipped).map(e=>fromISO(e.done)).sort((a,b)=>a-b);
@@ -260,7 +260,7 @@ function renderAll(){
 }
 
 function renderLog(){
-  const names=Object.fromEntries(STATE.tasks.map(t=>[t.id,t.name]));
+  const names=Object.fromEntries([...(STATE.retired_tasks||[]),...STATE.tasks].map(t=>[t.id,t.name]));
   const log=[...(STATE.log||[])].sort((a,b)=>b.done.localeCompare(a.done));
   if(!log.length) return `<h2>Registro</h2><div class="empty">Aún no hay tareas registradas. Cuéntale a Claude qué hiciste y aparecerá aquí.</div>`;
   return `<h2>Registro</h2>`+log.map(e=>`<div class="logrow"><div class="mono">${fmt(fromISO(e.done))}${e.skipped?" · omitida":""}</div><div class="t">${esc(names[e.task]||e.task)}</div>${e.note?`<div class="note">${esc(e.note)}</div>`:""}</div>`).join("");
