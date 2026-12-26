@@ -343,6 +343,36 @@
       "due": "2026-09-25",
       "done": "2026-09-27",
       "note": ""
+    },
+    {
+      "task": "ca-mg-s",
+      "due": "2026-10-01",
+      "done": "2026-10-01",
+      "note": "Fecha aproximada (la programada). Fernando confirmó el 25-dic-2026 que se hizo."
+    },
+    {
+      "task": "hurricane-azufre",
+      "due": "2026-10-10",
+      "done": "2026-10-10",
+      "note": "Fecha aproximada (la programada). Fernando confirmó el 25-dic-2026 que se hizo."
+    },
+    {
+      "task": "raleo",
+      "due": "2026-10-10",
+      "done": "2026-10-10",
+      "note": "Fecha aproximada (la programada). Fernando confirmó el 25-dic-2026 que se hizo."
+    },
+    {
+      "task": "jabon-neem",
+      "due": "2026-10-30",
+      "done": "2026-10-30",
+      "note": "Fecha aproximada (la programada). Fernando confirmó el 25-dic-2026 que se hizo."
+    },
+    {
+      "task": "poda-verde",
+      "due": "2026-11-24",
+      "done": "2026-11-24",
+      "note": "Fecha aproximada (la programada). Fernando confirmó el 25-dic-2026 que se hizo."
     }
   ],
   "issues": []
