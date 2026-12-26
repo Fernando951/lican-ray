@@ -90,22 +90,6 @@
       "notes": "Eliminar maleza. No cortar la maleza."
     },
     {
-      "id": "n-prebrotacion",
-      "crop": "ciruelo",
-      "name": "Nitrógeno pre brotación",
-      "category": "fertilize",
-      "schedule": {
-        "type": "date",
-        "month": 8,
-        "day": 10
-      },
-      "dose": {
-        "viejos": "140 g urea (2 puñados colmados)",
-        "nuevos": "120 g urea (casi 2 puñados)"
-      },
-      "notes": "4 puñados viejos, dos puñados a jóvenes."
-    },
-    {
       "id": "bravo-720",
       "crop": "ciruelo",
       "name": "Bravo 720",
@@ -127,7 +111,7 @@
       "schedule": {
         "type": "date",
         "month": 9,
-        "day": 18
+        "day": 16
       },
       "dose": "1,5 g / 10 L",
       "trigger": "Con brotes verdes, una vez se observe plaga",
@@ -136,17 +120,19 @@
     {
       "id": "urea-nitrato-postcuaja",
       "crop": "ciruelo",
-      "name": "Urea + nitrato de potasio (post cuaja)",
+      "name": "Urea + nitrato de potasio (1ª, primeras hojas)",
       "category": "fertilize",
       "schedule": {
         "type": "date",
         "month": 9,
-        "day": 25
+        "day": 15
       },
       "dose": {
-        "viejos": "70 g urea + 270 g nitrato de potasio en ~20 L; regar antes",
-        "nuevos": "70 g urea + 140 g nitrato de potasio en ~20 L; regar antes"
-      }
+        "viejos": "70 g urea (1 puñado) + 70 g nitrato de potasio (1 puñado) en ~20 L; regar antes y después (sin que escurra)",
+        "nuevos": "70 g urea (1 puñado) + 35 g nitrato de potasio (½ puñado) en ~20 L; regar antes y después (sin que escurra)"
+      },
+      "trigger": "Al ver las primeras hojas verdes, no por la fecha",
+      "notes": "Si las hojas vienen atrasadas, esperar. Evitar días con lluvia fuerte pronosticada."
     },
     {
       "id": "ca-mg-s",
@@ -185,6 +171,24 @@
       }
     },
     {
+      "id": "urea-octubre",
+      "crop": "ciruelo",
+      "name": "Urea + nitrato de potasio (2ª, octubre)",
+      "category": "fertilize",
+      "tracking_start": "2027-01-01",
+      "schedule": {
+        "type": "date",
+        "month": 10,
+        "day": 20
+      },
+      "dose": {
+        "viejos": "70 g urea (1 puñado) + 140 g nitrato de potasio (2 puñados) en ~20 L; regar antes y después (sin que escurra)",
+        "nuevos": "60 g urea + 70 g nitrato de potasio (1 puñado) en ~20 L; regar antes y después (sin que escurra)"
+      },
+      "trigger": "Unas 5 semanas después de la 1ª",
+      "notes": "Evitar días con lluvia fuerte pronosticada."
+    },
+    {
       "id": "jabon-neem",
       "crop": "ciruelo",
       "name": "Jabón potásico + aceite neem",
@@ -195,6 +199,24 @@
         "day": 30
       },
       "trigger": "Control chanchito / pulgón"
+    },
+    {
+      "id": "urea-noviembre",
+      "crop": "ciruelo",
+      "name": "Urea + nitrato de potasio (3ª, noviembre)",
+      "category": "fertilize",
+      "tracking_start": "2027-01-01",
+      "schedule": {
+        "type": "date",
+        "month": 11,
+        "day": 10
+      },
+      "dose": {
+        "viejos": "70 g urea (1 puñado) + 140 g nitrato de potasio (2 puñados) en ~20 L; regar antes y después (sin que escurra)",
+        "nuevos": "60 g urea + 70 g nitrato de potasio (1 puñado) en ~20 L; regar antes y después (sin que escurra)"
+      },
+      "trigger": "Unas 3 semanas después de la 2ª",
+      "notes": "Última dosis antes de la cosecha."
     },
     {
       "id": "poda-verde",
@@ -245,8 +267,17 @@
         "day": 14
       },
       "dose": {
-        "nuevos": "50 g urea + 75 g nitrato en ~20 L; regar antes e idealmente después (sin que escurra)"
-      }
+        "viejos": "50 g urea + 70 g nitrato de potasio (1 puñado) en ~20 L; regar antes y después (sin que escurra)",
+        "nuevos": "50 g urea + 35 g nitrato de potasio (½ puñado) en ~20 L; regar antes y después (sin que escurra)"
+      },
+      "trigger": "Solo si los brotes ya dejaron de alargarse",
+      "notes": "Si los brotes siguen creciendo, esperar u omitir, para no provocar brotes tiernos antes del invierno."
+    }
+  ],
+  "retired_tasks": [
+    {
+      "id": "n-prebrotacion",
+      "name": "Nitrógeno pre brotación"
     }
   ],
   "milestones": [

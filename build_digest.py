@@ -83,7 +83,7 @@ def compute(task, state, today):
     st = state["settings"]
     co = task.get("coming_up_days", st["coming_up_days"])
     od = task.get("overdue_days", st["overdue_days"])
-    track = date.fromisoformat(st.get("tracking_start", "1900-01-01"))
+    track = date.fromisoformat(task.get("tracking_start") or st.get("tracking_start", "1900-01-01"))
     entries = [e for e in state.get("log", []) if e["task"] == task["id"]]
     dues = {e.get("due") for e in entries}
     done = sorted(date.fromisoformat(e["done"]) for e in entries if not e.get("skipped"))
@@ -159,6 +159,7 @@ def when_text(c, today):
 
 def build(state, today):
     tasks = {t["id"]: t for t in state["tasks"]}
+    names = {t["id"]: t["name"] for t in state.get("retired_tasks", []) + state["tasks"]}
     comp = sorted((compute(t, state, today) for t in state["tasks"]), key=sort_key)
 
     def item(c):
@@ -175,7 +176,7 @@ def build(state, today):
     for e in sorted(state.get("log", []), key=lambda e: e["done"], reverse=True):
         dd = date.fromisoformat(e["done"])
         if (today - dd).days <= DONE_RECENT_DAYS and dd <= today:
-            recent.append({"task": e["task"], "name": tasks.get(e["task"], {}).get("name", e["task"]),
+            recent.append({"task": e["task"], "name": names.get(e["task"], e["task"]),
                            "done": e["done"], "skipped": bool(e.get("skipped")), "note": e.get("note", "")})
 
     issues = [i for i in state.get("issues", []) if i.get("status") in ("open", "evaluate")]
