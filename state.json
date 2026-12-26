@@ -232,7 +232,7 @@
     {
       "id": "magister",
       "crop": "ciruelo",
-      "name": "Magister 20 (opcional)",
+      "name": "Magister 20 (solo si hay arañita roja)",
       "category": "spray",
       "optional": true,
       "schedule": {
@@ -240,8 +240,8 @@
         "month": 12,
         "day": 10
       },
-      "dose": "10 cc / 10 L",
-      "trigger": "Revisar daño por arañita roja; validar necesidad",
+      "dose": "4 a 5 cc / 10 L",
+      "trigger": "Solo si se ve arañita roja en las hojas (revisar el envés); si no hay, no aplicar",
       "notes": "Aplicar a todos los frutales. 3 estanques, mojar hojas."
     },
     {
@@ -353,8 +353,7 @@
       "task": "n-prebrotacion",
       "due": "2026-08-10",
       "done": "2026-08-10",
-      "note": "No se hizo esta temporada",
-      "skipped": true
+      "note": "Se considera aplicada, según lo indicado por Fernando el 25-dic-2026. Sin fecha real confirmada (se usa la programada)."
     },
     {
       "task": "bravo-720",
@@ -374,6 +373,43 @@
       "due": "2026-09-25",
       "done": "2026-09-27",
       "note": ""
+    },
+    {
+      "task": "ca-mg-s",
+      "due": "2026-10-01",
+      "done": "2026-10-01",
+      "note": "Fecha aproximada (la programada). Fernando confirmó el 25-dic-2026 que se hizo."
+    },
+    {
+      "task": "hurricane-azufre",
+      "due": "2026-10-10",
+      "done": "2026-10-10",
+      "note": "Fecha aproximada (la programada). Fernando confirmó el 25-dic-2026 que se hizo."
+    },
+    {
+      "task": "raleo",
+      "due": "2026-10-10",
+      "done": "2026-10-10",
+      "note": "Fecha aproximada (la programada). Fernando confirmó el 25-dic-2026 que se hizo."
+    },
+    {
+      "task": "jabon-neem",
+      "due": "2026-10-30",
+      "done": "2026-10-30",
+      "note": "Fecha aproximada (la programada). Fernando confirmó el 25-dic-2026 que se hizo."
+    },
+    {
+      "task": "poda-verde",
+      "due": "2026-11-24",
+      "done": "2026-11-24",
+      "note": "Fecha aproximada (la programada). Fernando confirmó el 25-dic-2026 que se hizo."
+    },
+    {
+      "task": "magister",
+      "due": "2026-12-10",
+      "done": "2026-12-10",
+      "note": "No se aplicó esta temporada",
+      "skipped": true
     }
   ],
   "issues": []
