@@ -31,6 +31,13 @@
       "notes": [
         "Si hay muchas ramas de más de 3 años, renovarlas de a poco, en 2 o 3 inviernos."
       ]
+    },
+    "frambuesa": {
+      "label": "Frambuesas",
+      "notes": [
+        "Marcar con una cinta, en diciembre y enero, las cañas que tienen fruta: son las que se cortan en febrero.",
+        "Dan fruta dos veces: en verano en las cañas del año anterior y en otoño en la punta de las cañas del año."
+      ]
     }
   },
   "tasks": [
@@ -417,6 +424,46 @@
       "dose": "20 g de urea por planta",
       "trigger": "Unas 4 semanas después de la 1ª",
       "notes": "Esparcir bajo la copa, sin amontonar junto a la base, y regar después. Evitar días con lluvia fuerte pronosticada. Última dosis de la temporada."
+    },
+    {
+      "id": "frambuesa-poda-febrero",
+      "crop": "frambuesa",
+      "name": "Poda de cañas que ya dieron fruta en frambuesas",
+      "category": "prune",
+      "tracking_start": "2027-01-01",
+      "schedule": {
+        "type": "window",
+        "start": {
+          "month": 2,
+          "day": 15
+        },
+        "end": {
+          "month": 2,
+          "day": 28
+        }
+      },
+      "trigger": "Apenas terminen de dar fruta; elegir un día seco. Si las plantas están débiles, esperar a marzo",
+      "notes": "Cortar a ras de suelo solo las cañas del año anterior: café, leñosas, con corteza que se descascara, ramitas laterales y restos de fruta. NO cortar las cañas del año (verdes o algo rojizas, lisas, casi sin ramas laterales): dan fruta en otoño y el próximo verano. Sacar los restos del huerto."
+    },
+    {
+      "id": "frambuesa-poda-invernal",
+      "crop": "frambuesa",
+      "name": "Poda invernal de frambuesas",
+      "category": "prune",
+      "tracking_start": "2027-01-01",
+      "schedule": {
+        "type": "window",
+        "start": {
+          "month": 8,
+          "day": 15
+        },
+        "end": {
+          "month": 8,
+          "day": 31
+        }
+      },
+      "trigger": "Planta en receso, antes de que brote; elegir un día seco",
+      "notes": "Cortar la punta seca que ya dio fruta en otoño, sin eliminar la caña: el resto da fruta en diciembre y enero. Eliminar a ras de suelo las cañas débiles, secas o dañadas. Dejar 10 a 15 cañas por metro de hilera y rebajar las muy largas, a no menos de 1,5 m."
     }
   ],
   "retired_tasks": [
