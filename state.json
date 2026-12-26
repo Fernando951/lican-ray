@@ -341,18 +341,6 @@
       "notes": "Aplicar a todos los frutales. 3 estanques, mojar hojas. Ojo con la cosecha: en perales y manzanos esperar 35 días desde la aplicación antes de cosechar; en ciruelos, 1 día (etiqueta SAG)."
     },
     {
-      "id": "dithane",
-      "crop": "ciruelo",
-      "name": "Dithane",
-      "category": "spray",
-      "schedule": {
-        "type": "date",
-        "month": 2,
-        "day": 10
-      },
-      "dose": "100 g / 10 L"
-    },
-    {
       "id": "urea-nitrato-postcosecha",
       "crop": "ciruelo",
       "name": "Urea + nitrato de potasio (post cosecha)",
