@@ -464,6 +464,92 @@
       },
       "trigger": "Planta en receso, antes de que brote; elegir un día seco",
       "notes": "Cortar la punta seca que ya dio fruta en otoño, sin eliminar la caña: el resto da fruta en diciembre y enero. Eliminar a ras de suelo las cañas débiles, secas o dañadas. Dejar 10 a 15 cañas por metro de hilera y rebajar las muy largas, a no menos de 1,5 m."
+    },
+    {
+      "id": "frambuesa-revisar-raices",
+      "crop": "frambuesa",
+      "name": "Revisar raíces de frambuesas",
+      "category": "check",
+      "tracking_start": "2027-01-01",
+      "schedule": {
+        "type": "window",
+        "start": {
+          "month": 1,
+          "day": 2
+        },
+        "end": {
+          "month": 1,
+          "day": 15
+        }
+      },
+      "trigger": "Elegir 1 o 2 plantas débiles, que aún no estén muertas",
+      "notes": "Desenterrar y raspar la corteza de las raíces principales y de la corona. Blanco es sano; rojo ladrillo o café indica pudrición, típica de suelos que se encharcan. Si hay pudrición, mejorar el drenaje antes de subir el fertilizante. Mirar también si hay maleza junto a la hilera o más de 15 cañas por metro."
+    },
+    {
+      "id": "frambuesa-medir-ph",
+      "crop": "frambuesa",
+      "name": "Medir el pH del suelo en frambuesas",
+      "category": "check",
+      "tracking_start": "2027-01-01",
+      "schedule": {
+        "type": "window",
+        "start": {
+          "month": 1,
+          "day": 2
+        },
+        "end": {
+          "month": 1,
+          "day": 15
+        }
+      },
+      "trigger": "Junto con la revisión de raíces",
+      "notes": "Juntar tierra de varios puntos de la hilera, entre 0 y 20 cm de profundidad, en una sola muestra. Pedir pH y potasio. Lo ideal es un pH de 5,6 a 6,5. Si es menor a 5,5, aplicar cal en otoño, en la dosis que indique el laboratorio: actúa lento, en varios meses, y puede tomar más de una temporada."
+    },
+    {
+      "id": "frambuesa-fert-1",
+      "crop": "frambuesa",
+      "name": "Urea + sulfato de potasio en frambuesas (1ª, octubre)",
+      "category": "fertilize",
+      "tracking_start": "2027-10-01",
+      "schedule": {
+        "type": "date",
+        "month": 10,
+        "day": 25
+      },
+      "dose": "25 g de urea + 30 g de sulfato de potasio por metro de hilera",
+      "trigger": "Al ver los primeros brotes verdes",
+      "notes": "Esparcir a lo largo de la hilera, sin amontonar junto a las cañas, y regar después. Evitar días con lluvia fuerte pronosticada. Si el pH es menor a 5,5, corregirlo antes de usar urea. Con plantas a 50 cm, usar la mitad por planta."
+    },
+    {
+      "id": "frambuesa-fert-2",
+      "crop": "frambuesa",
+      "name": "Urea en frambuesas (2ª, noviembre)",
+      "category": "fertilize",
+      "tracking_start": "2027-10-01",
+      "schedule": {
+        "type": "date",
+        "month": 11,
+        "day": 22
+      },
+      "dose": "25 g de urea por metro de hilera",
+      "trigger": "Al inicio de la floración",
+      "notes": "Esparcir a lo largo de la hilera, sin amontonar junto a las cañas, y regar después. Evitar días con lluvia fuerte pronosticada. Con plantas a 50 cm, usar la mitad por planta."
+    },
+    {
+      "id": "frambuesa-fert-3",
+      "crop": "frambuesa",
+      "name": "Urea en frambuesas (3ª, enero, solo si falta vigor)",
+      "category": "fertilize",
+      "optional": true,
+      "tracking_start": "2027-10-01",
+      "schedule": {
+        "type": "date",
+        "month": 1,
+        "day": 10
+      },
+      "dose": "15 g de urea por metro de hilera",
+      "trigger": "Solo si las cañas nuevas están cortas y pálidas; si no, no aplicar",
+      "notes": "Esparcir a lo largo de la hilera, sin amontonar junto a las cañas, y regar después. Evitar días con lluvia fuerte pronosticada. Última dosis de la temporada: no aplicar nitrógeno desde febrero, para evitar brotes débiles antes del invierno."
     }
   ],
   "retired_tasks": [

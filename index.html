@@ -170,7 +170,7 @@ function compute(task, state, today){
     for(let yy=y-2; yy<=y+2; yy++) occ.push(occurrence(sch,yy));
     const handled = o => dues.has(iso(o[0])) || o[0] < track;
     const prevs = occ.filter(o=>o[0]<=today); const prev = prevs.length ? prevs[prevs.length-1] : null;
-    const nxt = occ.filter(o=>o[0]>today)[0];
+    const nxt = occ.filter(o=>o[0]>today && o[0]>=track)[0];
     const cur = (prev && !handled(prev)) ? prev : nxt;
     [curS,curE]=cur; periodStart = occ[occ.indexOf(cur)-1][0];
   }

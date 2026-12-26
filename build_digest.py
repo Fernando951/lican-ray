@@ -102,7 +102,7 @@ def compute(task, state, today):
         handled = lambda o: o[0].isoformat() in dues or o[0] < track
         prev = [o for o in occ if o[0] <= today]
         prev = prev[-1] if prev else None
-        nxt = [o for o in occ if o[0] > today][0]
+        nxt = [o for o in occ if o[0] > today and o[0] >= track][0]
         cur = prev if (prev and not handled(prev)) else nxt
         cur_s, cur_e = cur
         i = occ.index(cur)
