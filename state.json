@@ -35,7 +35,7 @@
     "frambuesa": {
       "label": "Frambuesas",
       "notes": [
-        "Marcar con una cinta, en diciembre y enero, las cañas que tienen fruta: son las que se cortan en febrero.",
+        "Marcar con una cinta, en diciembre y enero, las cañas que tienen fruta: son las que se cortan en marzo.",
         "Dan fruta dos veces: en verano en las cañas del año anterior y en otoño en la punta de las cañas del año."
       ]
     }
@@ -426,7 +426,7 @@
       "notes": "Esparcir bajo la copa, sin amontonar junto a la base, y regar después. Evitar días con lluvia fuerte pronosticada. Última dosis de la temporada."
     },
     {
-      "id": "frambuesa-poda-febrero",
+      "id": "frambuesa-poda-cana-vieja",
       "crop": "frambuesa",
       "name": "Poda de cañas que ya dieron fruta en frambuesas",
       "category": "prune",
@@ -434,16 +434,16 @@
       "schedule": {
         "type": "window",
         "start": {
-          "month": 2,
+          "month": 3,
           "day": 15
         },
         "end": {
-          "month": 2,
-          "day": 28
+          "month": 3,
+          "day": 31
         }
       },
-      "trigger": "Apenas terminen de dar fruta; elegir un día seco. Si las plantas están débiles, esperar a marzo",
-      "notes": "Cortar a ras de suelo solo las cañas del año anterior: café, leñosas, con corteza que se descascara, ramitas laterales y restos de fruta. NO cortar las cañas del año (verdes o algo rojizas, lisas, casi sin ramas laterales): dan fruta en otoño y el próximo verano. Sacar los restos del huerto."
+      "trigger": "Terminada la fruta de verano; elegir un día seco. Si hay cañas con manchas oscuras o que se secan, cortar esas ya en febrero",
+      "notes": "Cortar a ras de suelo solo las cañas del año anterior: café, leñosas, con corteza que se descascara, ramitas laterales y restos de fruta. NO cortar las cañas del año (verdes o algo rojizas, lisas, casi sin ramas laterales): dan fruta en otoño y el próximo verano. Sacar los restos del huerto. Va en marzo y no en febrero porque las plantas tienen poco vigor. Cuidar la fruta de otoño de las cañas nuevas."
     },
     {
       "id": "frambuesa-poda-invernal",
@@ -543,6 +543,30 @@
       "end": {
         "month": 12,
         "day": 10
+      }
+    },
+    {
+      "crop": "frambuesa",
+      "name": "Primeros brotes verdes en frambuesas",
+      "start": {
+        "month": 10,
+        "day": 25
+      },
+      "end": {
+        "month": 10,
+        "day": 31
+      }
+    },
+    {
+      "crop": "frambuesa",
+      "name": "Inicio de floración en frambuesas",
+      "start": {
+        "month": 11,
+        "day": 22
+      },
+      "end": {
+        "month": 11,
+        "day": 22
       }
     }
   ],
