@@ -53,6 +53,13 @@
         "Fertilización 2027: sin urea ni nitrato de potasio, porque los brotes de 2026 pasaron de 60 cm. Decidir la de 2028 con la medición de brotes de marzo de 2028.",
         "Jabón potásico aplicado hacia el 5 de diciembre de 2026 (fecha aproximada). Próxima revisión de larvas: lunes 28 de diciembre de 2026."
       ]
+    },
+    "guindo": {
+      "label": "Guindos",
+      "notes": [
+        "Árboles de 2 años (2026), en formación.",
+        "El 15 de noviembre de 2026 se aplicó Captan por hojas amarillas con puntos negros. Hongo sin confirmar; por los síntomas podría ser la mancha foliar del cerezo (Blumeriella jaapii)."
+      ]
     }
   },
   "tasks": [
@@ -882,6 +889,21 @@
       },
       "trigger": "Solo si hay fruta: dentro de unos 20 días después de caer los pétalos, con frutos de menos de 2 cm",
       "notes": "Dejar un fruto por ramillete y unos 15 cm entre frutos. Hacerlo a mano, sin romper el dardo, que da fruta por años. Sacar primero los frutos chicos o dañados y dejar el más grande. En ramas delgadas dejar menos fruta, para que no se quiebren."
+    },
+    {
+      "id": "guindo-captan",
+      "crop": "guindo",
+      "name": "Captan en guindos (solo si hay manchas en las hojas)",
+      "category": "spray",
+      "optional": true,
+      "tracking_start": "2026-11-01",
+      "schedule": {
+        "type": "date",
+        "month": 11,
+        "day": 15
+      },
+      "trigger": "Hojas amarillas con puntos negros, o manchas nuevas en hojas que estaban sanas",
+      "notes": "Captan previene: protege las hojas sanas, no cura las manchadas. Repetir solo si aparecen manchas nuevas. Una etiqueta SAG de Captan 80 WG para guindo indica 8 a 10 días entre aplicaciones y máximo 2 por temporada. No mezclar con aceites ni con productos alcalinos, como el jabón potásico. Seguir siempre la dosis y las indicaciones del envase."
     }
   ],
   "retired_tasks": [
@@ -998,6 +1020,30 @@
         "month": 10,
         "day": 10
       }
+    },
+    {
+      "crop": "guindo",
+      "name": "Inicio de floración guindos",
+      "start": {
+        "month": 10,
+        "day": 1
+      },
+      "end": {
+        "month": 10,
+        "day": 1
+      }
+    },
+    {
+      "crop": "guindo",
+      "name": "Floración avanzada y brotes verdes en guindos",
+      "start": {
+        "month": 10,
+        "day": 10
+      },
+      "end": {
+        "month": 10,
+        "day": 10
+      }
     }
   ],
   "log": [
@@ -1092,6 +1138,12 @@
       "done": "2026-12-10",
       "note": "No se aplicó esta temporada",
       "skipped": true
+    },
+    {
+      "task": "guindo-captan",
+      "due": "2026-11-15",
+      "done": "2026-11-15",
+      "note": "Por hongos: hojas amarillas con puntos negros."
     }
   ],
   "issues": []
