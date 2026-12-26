@@ -799,6 +799,89 @@
       "dose": "10 g / 10 L (carbaryl 85 WP), mojando bien ambas caras de las hojas",
       "trigger": "Segunda generación. Solo si la revisión muestra larvas en gran parte del árbol y el jabón potásico no las controla; si no, no aplicar",
       "notes": "Máximo 2 aplicaciones por temporada, sumando diciembre-enero y febrero, con al menos 14 días entre ellas. Esperar 10 días antes de cosechar. MUY TÓXICO PARA ABEJAS: no aplicar con flores cerca (árboles, maleza o jardín), avisar a los apicultores de la zona 48 horas antes y aplicar temprano en la mañana o al atardecer. No mezclar con jabón potásico: el carbaryl es incompatible con productos alcalinos. Usar guantes impermeables, botas de goma, máscara con filtro, antiparras y overol impermeable; no entrar al área tratada, ni dejar animales, por 24 horas. Al aplicar, anotar la fecha. Fuente: etiqueta SAG de Carbaryl S 85; seguir siempre la del envase."
+    },
+    {
+      "id": "peral-poda-verano",
+      "crop": "peral",
+      "name": "Poda de verano de perales asiáticos (solo si el follaje está sano)",
+      "category": "prune",
+      "optional": true,
+      "tracking_start": "2027-01-01",
+      "schedule": {
+        "type": "window",
+        "start": {
+          "month": 1,
+          "day": 20
+        },
+        "end": {
+          "month": 1,
+          "day": 31
+        }
+      },
+      "trigger": "Solo si el árbol conserva casi todas sus hojas; si el chape comió muchas, no podar este verano. Elegir un día seco",
+      "notes": "Sacar enteros, desde la base, solo los chupones: brotes largos, verticales y vigorosos del centro y de la parte alta, además de los que salen del pie. No despuntar ni sacar ramas laterales con dardos. Sacar pocos, porque las hojas alimentan al árbol joven."
+    },
+    {
+      "id": "manzano-poda-verano",
+      "crop": "manzano",
+      "name": "Poda de verano de manzanos",
+      "category": "prune",
+      "tracking_start": "2027-01-01",
+      "schedule": {
+        "type": "window",
+        "start": {
+          "month": 2,
+          "day": 15
+        },
+        "end": {
+          "month": 2,
+          "day": 28
+        }
+      },
+      "trigger": "Cuando los brotes ya casi no crecen; elegir un día seco",
+      "notes": "Sacar enteros, desde la base, solo los chupones: brotes largos, verticales y vigorosos del centro y de la parte alta, además de los que salen del pie. No despuntar ni sacar ramas laterales con dardos. Sacar pocos, porque las hojas alimentan al árbol joven."
+    },
+    {
+      "id": "peral-raleo",
+      "crop": "peral",
+      "name": "Raleo de fruta en perales asiáticos (solo si hay fruta)",
+      "category": "thin",
+      "optional": true,
+      "tracking_start": "2027-01-01",
+      "schedule": {
+        "type": "window",
+        "start": {
+          "month": 10,
+          "day": 20
+        },
+        "end": {
+          "month": 11,
+          "day": 5
+        }
+      },
+      "trigger": "Solo si hay fruta: entre 14 y 40 días después de caer los pétalos, con frutos de menos de 2 cm",
+      "notes": "Dejar un fruto por dardo y 15 a 20 cm entre frutos; quedarán dardos sin fruta. Hacerlo a mano, sin romper el dardo, que da fruta por años. Sacar primero los frutos chicos o dañados y dejar el más grande. En ramas delgadas dejar menos fruta, para que no se quiebren."
+    },
+    {
+      "id": "manzano-raleo",
+      "crop": "manzano",
+      "name": "Raleo de fruta en manzanos (solo si hay fruta)",
+      "category": "thin",
+      "optional": true,
+      "tracking_start": "2027-01-01",
+      "schedule": {
+        "type": "window",
+        "start": {
+          "month": 11,
+          "day": 1
+        },
+        "end": {
+          "month": 11,
+          "day": 15
+        }
+      },
+      "trigger": "Solo si hay fruta: dentro de unos 20 días después de caer los pétalos, con frutos de menos de 2 cm",
+      "notes": "Dejar un fruto por ramillete y unos 15 cm entre frutos. Hacerlo a mano, sin romper el dardo, que da fruta por años. Sacar primero los frutos chicos o dañados y dejar el más grande. En ramas delgadas dejar menos fruta, para que no se quiebren."
     }
   ],
   "retired_tasks": [
