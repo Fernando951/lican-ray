@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27",
+  "generated_at": "2026-12-28",
   "dashboard": "https://fernando951.github.io/lican-ray/",
   "name": "Huerto Lican Ray",
   "items": [
@@ -13,6 +13,17 @@
       "when": "tocaba el 10 dic 2026",
       "dose": null,
       "trigger": "Una vez por semana"
+    },
+    {
+      "task": "peral-carbaryl-dic",
+      "crop": "peral",
+      "name": "Carbaryl en perales asiáticos (solo si hay ataque masivo de chape, diciembre-enero)",
+      "status": "asneeded",
+      "due": "2026-12-28",
+      "due_end": "2027-01-10",
+      "when": "hoy",
+      "dose": "10 g / 10 L (carbaryl 85 WP), mojando bien ambas caras de las hojas",
+      "trigger": "Solo si la revisión muestra larvas en gran parte del árbol y el jabón potásico no las controla; si no, no aplicar"
     }
   ]
 }
