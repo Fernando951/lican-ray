@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01",
+  "generated_at": "2027-01-02",
   "dashboard": "https://fernando951.github.io/lican-ray/",
   "name": "Huerto Lican Ray",
   "items": [
@@ -13,6 +13,50 @@
       "when": "tocaba el 10 dic 2026",
       "dose": null,
       "trigger": "Una vez por semana"
+    },
+    {
+      "task": "manzano-inclinar-ramas",
+      "crop": "manzano",
+      "name": "Inclinar ramas verticales en manzanos",
+      "status": "soon",
+      "due": "2027-01-02",
+      "due_end": "2027-01-31",
+      "when": "hoy",
+      "dose": null,
+      "trigger": "Ramas todavía flexibles"
+    },
+    {
+      "task": "peral-inclinar-ramas",
+      "crop": "peral",
+      "name": "Inclinar ramas verticales en perales asiáticos",
+      "status": "soon",
+      "due": "2027-01-02",
+      "due_end": "2027-01-31",
+      "when": "hoy",
+      "dose": null,
+      "trigger": "Ramas todavía flexibles"
+    },
+    {
+      "task": "frambuesa-medir-ph",
+      "crop": "frambuesa",
+      "name": "Medir el pH del suelo en frambuesas",
+      "status": "soon",
+      "due": "2027-01-02",
+      "due_end": "2027-01-15",
+      "when": "hoy",
+      "dose": null,
+      "trigger": "Junto con la revisión de raíces"
+    },
+    {
+      "task": "frambuesa-revisar-raices",
+      "crop": "frambuesa",
+      "name": "Revisar raíces de frambuesas",
+      "status": "soon",
+      "due": "2027-01-02",
+      "due_end": "2027-01-15",
+      "when": "hoy",
+      "dose": null,
+      "trigger": "Elegir 1 o 2 plantas débiles, que aún no estén muertas"
     },
     {
       "task": "peral-carbaryl-dic",
